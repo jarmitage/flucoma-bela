@@ -1,0 +1,10 @@
+#!/bin/bash
+# Host (mac) distcc masquerade target for the Gem — the board's distcc-clang calls
+# `clang-15-arm64`; distccd execs this from PATH. Emits aarch64 Linux objects from
+# the preprocessed source the board ships. VERSION MATCH IS MANDATORY: distcc
+# preprocesses on the board (board clang-15.0.6 headers) then ships the .i here for
+# codegen, so the host compiler MUST be the SAME version — llvm@15 (clang 15.0.7).
+# This points at /opt/homebrew/opt/llvm@15 (NOT /opt/homebrew/opt/llvm, which symlinks
+# the LATEST llvm): a mismatched host LLVM fails on arm_neon builtins. Install with
+# `brew install llvm@15`. Flags mirror the board's ARCH_FLAGS exactly.
+exec /opt/homebrew/opt/llvm@15/bin/clang -target aarch64-linux-gnu -mcpu=cortex-a53 -mtune=cortex-a53 "$@"

@@ -1,0 +1,5 @@
+# regenerable proof outputs — durability = the scripts regenerate them, never commit artifacts
+artifacts/
+*.o
+*.a
+build/
