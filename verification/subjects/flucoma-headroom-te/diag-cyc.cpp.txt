@@ -1,0 +1,28 @@
+// diag-cyc — cntvct sanity from inside the EVL render thread (gem-1 M2 diagnostic).
+// Each callback busy-waits until cntvct advances 500 us worth of ticks, bracketed by the same
+// cyc_now() reads the headroom renders use; cleanup prints mean/max bracket vs the known spin.
+// If the bracket reads ~500 us the counter is trustworthy in-render; a ~10x reading reproduces
+// the anomaly with zero FluCoMa involvement. Deployed ad-hoc as render.cpp of project diag-cyc.
+#include <Bela.h>
+#include <cstdio>
+#include <cstdint>
+static inline uint64_t cyc_now(){ uint64_t v; asm volatile("mrs %0, cntvct_el0":"=r"(v)); return v; }
+static inline uint64_t cyc_freq(){ uint64_t v; asm volatile("mrs %0, cntfrq_el0":"=r"(v)); return v; }
+static uint64_t gSum=0,gMax=0; static uint32_t gN=0; static unsigned long gFrames=0;
+bool setup(BelaContext* c, void*){ return true; }
+void render(BelaContext* c, void*){
+	uint64_t spin = cyc_freq()/2000;              // 500 us of ticks
+	uint64_t t0=cyc_now();
+	while(cyc_now()-t0 < spin) {}
+	uint64_t dt=cyc_now()-t0;
+	gSum+=dt; gN+=1; if(dt>gMax) gMax=dt;
+	for(unsigned n=0;n<c->audioFrames;++n)
+		for(unsigned ch=0;ch<c->audioOutChannels;++ch) audioWrite(c,n,ch,0.f);
+	gFrames+=c->audioFrames;
+	if(gFrames >= (unsigned long)c->audioSampleRate*5) Bela_requestStop();
+}
+void cleanup(BelaContext* c, void*){
+	double f=(double)cyc_freq();
+	fprintf(stderr,"DIAG_CYC_RESULT n=%u mean_us=%.2f max_us=%.2f expect_us=500 underruns=%u\n",
+		gN,(double)gSum/gN/f*1e6,(double)gMax/f*1e6,c->underrunCount);
+}

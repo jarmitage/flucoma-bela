@@ -3,6 +3,14 @@
 
 Warning: built and tested with experimental Bela image [v0.5.0alpha2](https://github.com/BelaPlatform/bela-image-builder/releases/tag/v0.5.0alpha2), unlikely to work on older builds.
 
+## Layout
+
+| path | what it is |
+|---|---|
+| `bela-rt/` | the aarch64 Bela Gem RT suite — one `render()` project per Fluid algorithm, machine-judged (ISW==0, underruns==0, per-algo oracle). Standalone: runs from a fresh clone |
+| `verification/` | the dual-instance **headroom** lane — does a heavy stage leave room for a second instance, as a declicked swap needs |
+| `scd/` | the classic-Bela SuperCollider tests (armv7 lane; the sections below) |
+
 ## Links
 - https://flucoma.org
 - https://discourse.flucoma.org/t/guidance-building-for-bela-platform/876/1

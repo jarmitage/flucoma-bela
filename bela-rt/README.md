@@ -20,6 +20,12 @@ harness/distcc-host-bin/             host llvm@15 wrappers (distcc MUST be versi
 RT-CHECKLIST.md  docs/cpu-perf.md     status + per-algo CPU/RT cost
 ```
 
+The sibling `../verification/` lane asks the next question — does a heavy stage leave room for a
+SECOND instance (the shape of a declicked swap) — and reuses this lane's build environment:
+`harness/stage-flucoma-headers.sh` and `harness/distcc-host-bin/`. It uses the canon names
+(`verification/{harnesses,subjects}/`); the pre-canon `harness/` and `projects/` here are recorded
+debt, not something to fix in passing. See `../verification/README.md`.
+
 ## Run from a fresh clone
 ```bash
 export BELA_BOARD=root@<gem-ip>
