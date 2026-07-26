@@ -6,8 +6,8 @@ meta-verify oracle (capture + independent host-judge). Built on the proven nativ
 (no container) — see `bela-ml-flucoma`. Roadmap = `submodules/flucoma-bela/scd/FlucomaBelaTests`
 (SC names are the inventory only; these examples are C++).
 
-Build + verify all: `BELA_BOARD=root@<ip> verification/harness/run-flucoma-suite-proof.sh`
-(judge: `verification/harness/flucoma-suite-check.py`).
+Build + verify all: `BELA_BOARD=root@<ip> verification/harnesses/run-flucoma-suite-proof.sh`
+(judge: `verification/harnesses/flucoma-suite-check.py`).
 
 ## Status (mirrors FlucomaBelaTests checklist; [x]=proven on Gem, [/]=started-upstream, [ ]=todo)
 

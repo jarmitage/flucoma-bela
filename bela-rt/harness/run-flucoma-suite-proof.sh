@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run-flucoma-suite-proof.sh — build + verify the flucoma-core C++ descriptor SUITE NATIVELY on
-# the Gem (no container). One program per Fluid algorithm in verification/projects/flucoma-suite/,
+# the Gem (no container). One program per Fluid algorithm in verification/subjects/flucoma-suite/,
 # each exercising the COMPLETE C++ API; judged by flucoma-suite-check.py against a known 440 Hz
 # sine / silence->tone step. Extends run-flucoma-proof.sh's native lane: deps fetched on the host
 # (board offline) incl HISSTools PINNED to flucoma-core's GIT_TAG f3292ad (its include/fft layout),
